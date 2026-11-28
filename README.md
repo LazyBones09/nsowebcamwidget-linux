@@ -30,7 +30,7 @@ After installation, run `ame` to open the standalone widget. The terminal prompt
 
 ## Niri
 
-Add the supplied rule to `~/.config/niri/config.kdl` (or include the installed file `/usr/share/ame-webcam-widget/ame-webcam-widget-niri.kdl`):
+Add the supplied rule to `~/.config/niri/config.kdl` (or include `~/.local/share/ame-webcam-widget/ame-webcam-widget-niri.kdl` after installing under `~/.local`):
 
 ```kdl
 window-rule {
@@ -46,7 +46,7 @@ Reload Niri's configuration. Use middle-drag on Ame to move the floating window.
 
 ## Other Linux desktops
 
-The app uses standard Qt 6 Wayland/X11 windows and does not depend on KDE. Compositors that support floating-window rules can use the same app ID, `ame-webcam-widget`, to make it float automatically. The package installs a desktop launcher and the media files in the standard shared data directory.
+The app uses standard Qt 6 Wayland/X11 windows and does not depend on KDE. Compositors that support floating-window rules can use the same app ID, `ame-webcam-widget`, to make it float automatically. The install provides a desktop launcher. Original artwork and sound files are not bundled; see the media setup instructions above.
 
 ## Settings
 
