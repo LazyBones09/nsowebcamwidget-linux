@@ -1,0 +1,8 @@
+// Add this window rule to ~/.config/niri/config.kdl, or include this file.
+window-rule {
+    match app-id="^ame-webcam-widget$"
+    open-floating true
+    open-focused true
+    default-column-width { fixed 362; }
+    default-window-height { fixed 256; }
+}
