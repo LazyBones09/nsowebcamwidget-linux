@@ -4,6 +4,10 @@ A standalone Qt Quick version of the Needy Streamer Overload webcam widget. It r
 
 This is an unofficial Linux port inspired by [nsowebcamwidget by incognitoman032](https://github.com/incognitoman032/nsowebcamwidget), originally made for KDE Plasma. It is not affiliated with the original creator or the Needy Streamer Overload rights holders.
 
+## Showcase
+
+[Watch the 34-second Ame widget demo](showcase/ame-widget-showcase.mp4) (1080p, 60 fps).
+
 It keeps the original animated scenes, random scene cycling, headpat interaction and sound, custom cursor, configurable music behavior, and saved settings. Right-click the widget to open settings; middle-drag it to move the borderless window on Wayland. The game cursor replaces the system cursor while the pointer is over Ame. Music always plays in the background by default at 35% volume; focus Ame and press **M** to mute or resume it.
 
 The original artwork and sound files are not included in this repository. To use the widget, download the original project from [its GitHub page](https://github.com/incognitoman032/nsowebcamwidget), then copy its `contents/media` folder into this project as `media/` before building. Keep those original files local; they are not part of this Linux port's public repository. The first launch downloads the background track to your user data directory. If that download fails, Ame still opens without music; rerun `ame` while online to try again.
