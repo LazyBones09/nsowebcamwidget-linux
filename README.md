@@ -16,26 +16,23 @@ On first launch, `ame` downloads the original widget's artwork, cursor, and head
 
 https://github.com/user-attachments/assets/e5cdfe16-6455-4795-814b-9cddfd8dcf4e
 
-## Build and run
+## Install and run
 
-Install Qt 6 development packages with Quick, Quick Controls, and Multimedia modules, plus CMake and a C++20 compiler. On Arch Linux and CachyOS:
-
-```sh
-sudo pacman -S --needed base-devel cmake qt6-base qt6-declarative qt6-multimedia
-scripts/setup-media.sh
-cp "/path/to/INTERNET ANGEL (feat. Aiobahn +81).mp3" "${XDG_DATA_HOME:-$HOME/.local/share}/ame-webcam-widget/media/other/internet_angel.mp3"
-cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
-cmake --build build
-./build/ame-webcam-widget
-```
-
-To install for the current user:
+On Arch Linux or CachyOS, download this repository using **Code → Download ZIP**, extract it, and open a terminal in the extracted folder. Then run:
 
 ```sh
-cmake --install build --prefix "$HOME/.local"
+bash install.sh
 ```
 
-After installation, run `ame` to open the standalone widget. The terminal prompt returns immediately. **M** mutes or resumes the music; with the pointer over Ame, **N** and **B** switch tracks. Ame must have keyboard focus for these shortcuts.
+The installer asks for your password to install the required packages, then builds and installs Ame for your user. After it finishes, start the widget with:
+
+```sh
+ame
+```
+
+The first launch downloads the artwork and first soundtrack. It needs an internet connection. On other Linux distributions, install CMake, a C++20 compiler, Qt 6 with Quick, Quick Controls, and Multimedia, plus `curl` and `tar`; then run `bash install.sh` from the extracted folder.
+
+Music controls: focus Ame and press **M** to mute or resume. With the pointer over Ame, press **N** for the next track or **B** for the previous track. The second track is optional; put an MP3 you have permission to use at `~/.local/share/ame-webcam-widget/media/other/internet_angel.mp3`.
 
 ## Niri
 
