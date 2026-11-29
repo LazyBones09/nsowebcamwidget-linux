@@ -14,6 +14,8 @@ The first launch downloads the original background track to your user data direc
 
 [Watch the 34-second Ame widget demo](showcase/ame-widget-showcase.mp4) (1080p, 60 fps).
 
+https://github.com/user-attachments/assets/e5cdfe16-6455-4795-814b-9cddfd8dcf4e
+
 The original artwork and headpat sound are not included in this repository. To use the widget, download the original project from [its GitHub page](https://github.com/incognitoman032/nsowebcamwidget), then copy its `contents/media` folder into this project as `media/` before building. Keep those original files local; they are not part of this Linux port's public repository. If the first launch cannot download the background track, Ame still opens without it; rerun `ame` while online to try again.
 
 ## Build and run
