@@ -22,6 +22,7 @@ Window {
     readonly property int musicStyle: preferences.musicMode
     readonly property real patVolume: preferences.patVolume
     readonly property real musicVolume: preferences.musicLevel
+    readonly property var musicTracks: musicSources
     readonly property bool musicStop: preferences.musicStop
     readonly property bool musicMuted: preferences.musicMuted
     readonly property int patDelay: preferences.patDelay
@@ -34,6 +35,7 @@ Window {
     property bool mouseInside: false
     property bool isPatted: false
     property bool hasBeenPatted: false
+    property int currentTrack: 0
     property string previousGif: ""
     property var gifList: []
     property var soundPool: []
@@ -85,6 +87,16 @@ Window {
         } else if (musicStyle === 1 && hoverTracker.hovered) {
             themePlayer.play()
         }
+    }
+
+    function changeTrack(direction) {
+        if (!mouseInside || musicTracks.length < 2)
+            return
+        const wasPlaying = themePlayer.playbackState === MediaPlayer.PlayingState
+        themePlayer.stop()
+        currentTrack = (currentTrack + direction + musicTracks.length) % musicTracks.length
+        if (wasPlaying)
+            themePlayer.play()
     }
 
     function playPatSound() {
@@ -204,7 +216,7 @@ Window {
 
     MediaPlayer {
         id: themePlayer
-        source: musicSource
+        source: root.musicTracks.length > 0 ? root.musicTracks[root.currentTrack] : ""
         audioOutput: AudioOutput { volume: root.musicVolume }
         loops: MediaPlayer.Infinite
     }
@@ -295,6 +307,12 @@ Window {
         Keys.onPressed: event => {
             if (event.key === Qt.Key_M) {
                 root.toggleMusic()
+                event.accepted = true
+            } else if (root.mouseInside && event.key === Qt.Key_N) {
+                root.changeTrack(1)
+                event.accepted = true
+            } else if (root.mouseInside && event.key === Qt.Key_B) {
+                root.changeTrack(-1)
                 event.accepted = true
             }
         }

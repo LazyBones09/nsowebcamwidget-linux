@@ -7,6 +7,7 @@
 #include <QQuickWindow>
 #include <QStandardPaths>
 #include <QObject>
+#include <QVariantList>
 
 class WindowControl final : public QObject {
     Q_OBJECT
@@ -65,8 +66,16 @@ int main(int argc, char *argv[]) {
     QString musicPath = qEnvironmentVariable("AME_WIDGET_MUSIC");
     if (musicPath.isEmpty())
         musicPath = mediaRoot + QStringLiteral("/other/mainloop_normal.ogg");
-    engine.rootContext()->setContextProperty(
-        QStringLiteral("musicSource"), QFileInfo::exists(musicPath) ? QUrl::fromLocalFile(musicPath) : QUrl{});
+    const QStringList musicPaths = {
+        musicPath,
+        mediaRoot + QStringLiteral("/other/internet_angel.mp3"),
+    };
+    QVariantList musicSources;
+    for (const auto &path : musicPaths) {
+        if (QFileInfo::exists(path))
+            musicSources.push_back(QUrl::fromLocalFile(path));
+    }
+    engine.rootContext()->setContextProperty(QStringLiteral("musicSources"), musicSources);
     const QUrl mainUrl(QStringLiteral("qrc:/AmeWidget/qml/Main.qml"));
     QObject::connect(&engine, &QQmlApplicationEngine::objectCreationFailed,
                      &app, [] { QCoreApplication::exit(EXIT_FAILURE); },
