@@ -14,8 +14,25 @@ fi
 
 data_home="${XDG_DATA_HOME:-$HOME/.local/share}"
 state_home="${XDG_STATE_HOME:-$HOME/.local/state}/ame-webcam-widget"
+media_path="$data_home/ame-webcam-widget/media"
 music_path="$data_home/ame-webcam-widget/media/mainloop_normal.ogg"
 mkdir -p "$state_home"
+
+media_available=false
+for candidate in "$media_path" "$source_root/share/ame-webcam-widget/media" "$source_root/media"; do
+    if [[ -d "$candidate/ame_sprites" ]]; then
+        media_available=true
+        break
+    fi
+done
+if [[ "$media_available" != true ]]; then
+    setup_media="$script_dir/setup-media.sh"
+    if [[ ! -x "$setup_media" ]]; then
+        echo "Ame media setup helper is missing: $setup_media" >&2
+        exit 1
+    fi
+    "$setup_media" "$media_path"
+fi
 
 if [[ ! -s "$music_path" ]] && command -v curl >/dev/null 2>&1; then
     mkdir -p "$(dirname -- "$music_path")"

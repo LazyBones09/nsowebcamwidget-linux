@@ -8,7 +8,7 @@ It keeps the original animated scenes, random scene cycling, headpat interaction
 
 Music plays in the background by default at 35% volume. Focus Ame and press **M** to mute or resume. With the pointer over Ame, press **N** for the next track or **B** for the previous track. Ame must have keyboard focus for these shortcuts.
 
-The first launch downloads the original background track to your user data directory. To use the optional second track, copy an MP3 you have permission to use to `media/other/internet_angel.mp3` before building. That song is not included in this repository.
+On first launch, `ame` downloads the original widget's artwork, cursor, and headpat sound directly from [the original project](https://github.com/incognitoman032/nsowebcamwidget) into your user data folder. Nothing from that media folder is stored in this repository. This needs an internet connection once; you can also run `scripts/setup-media.sh` yourself. The first launch also downloads the background music. The optional second track is not included here. To use it, copy an MP3 you have permission to use to `other/internet_angel.mp3` inside your Ame media folder, usually `~/.local/share/ame-webcam-widget/media/other/`.
 
 ## Showcase
 
@@ -16,16 +16,14 @@ The first launch downloads the original background track to your user data direc
 
 https://github.com/user-attachments/assets/e5cdfe16-6455-4795-814b-9cddfd8dcf4e
 
-The original artwork and headpat sound are not included in this repository. To use the widget, download the original project from [its GitHub page](https://github.com/incognitoman032/nsowebcamwidget), then copy its `contents/media` folder into this project as `media/` before building. Keep those original files local; they are not part of this Linux port's public repository. If the first launch cannot download the background track, Ame still opens without it; rerun `ame` while online to try again.
-
 ## Build and run
 
 Install Qt 6 development packages with Quick, Quick Controls, and Multimedia modules, plus CMake and a C++20 compiler. On Arch Linux and CachyOS:
 
 ```sh
 sudo pacman -S --needed base-devel cmake qt6-base qt6-declarative qt6-multimedia
-cp -r /path/to/nsowebcamwidget/contents/media ./media
-cp "/path/to/INTERNET ANGEL (feat. Aiobahn +81).mp3" media/other/internet_angel.mp3
+scripts/setup-media.sh
+cp "/path/to/INTERNET ANGEL (feat. Aiobahn +81).mp3" "${XDG_DATA_HOME:-$HOME/.local/share}/ame-webcam-widget/media/other/internet_angel.mp3"
 cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
 cmake --build build
 ./build/ame-webcam-widget

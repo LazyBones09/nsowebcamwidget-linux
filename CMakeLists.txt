@@ -33,4 +33,4 @@ install(FILES packaging/ame-webcam-widget-niri.kdl DESTINATION share/ame-webcam-
 if(EXISTS "${CMAKE_CURRENT_SOURCE_DIR}/media")
     install(DIRECTORY media DESTINATION share/ame-webcam-widget)
 endif()
-install(PROGRAMS scripts/ame DESTINATION bin)
+install(PROGRAMS scripts/ame scripts/setup-media.sh DESTINATION bin)
