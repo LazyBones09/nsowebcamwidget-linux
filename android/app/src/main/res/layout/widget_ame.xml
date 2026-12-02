@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/widgetRoot"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <!-- fitCenter scales uniformly, so Ame is never squashed or stretched. -->
+    <ImageView
+        android:id="@+id/widgetStill"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:contentDescription="Ame"
+        android:scaleType="fitCenter"
+        android:src="@drawable/ic_launcher_foreground" />
+
+    <!-- The frames are added at runtime; 120 ms matches FrameSampler.TICK_MS. -->
+    <ViewFlipper
+        android:id="@+id/widgetFlipper"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:autoStart="true"
+        android:flipInterval="120"
+        android:visibility="gone" />
+
+    <!--
+        Head-only tap zone, used when "pat anywhere" is off. At runtime this layer is
+        padded to the picture's exact area, and the weights below are the original
+        widget's pat zone: x 106 + 153 of 362, y 20 + 89 of 256.
+    -->
+    <LinearLayout
+        android:id="@+id/tapLayer"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical"
+        android:visibility="gone">
+
+        <FrameLayout
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="20" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="89"
+            android:orientation="horizontal">
+
+            <FrameLayout
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="106" />
+
+            <FrameLayout
+                android:id="@+id/headZone"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="153" />
+
+            <FrameLayout
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="103" />
+        </LinearLayout>
+
+        <FrameLayout
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="147" />
+    </LinearLayout>
+</FrameLayout>

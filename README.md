@@ -10,6 +10,12 @@ Music plays in the background by default at 35% volume. Focus Ame and press **M*
 
 On first launch, `ame` downloads the original widget's artwork, cursor, and headpat sound directly from [the original project](https://github.com/incognitoman032/nsowebcamwidget) into your user data folder. Nothing from that media folder is stored in this repository. This needs an internet connection once; you can also run `scripts/setup-media.sh` yourself. The first launch also downloads the background music. The optional second track is not included here. To use it, copy an MP3 you have permission to use to `other/internet_angel.mp3` inside your Ame media folder, usually `~/.local/share/ame-webcam-widget/media/other/`.
 
+## Android version
+
+There is also a version for Android phones, in the [`android`](android/) folder. Ame can float over your other apps or sit on your home screen as a widget you can resize, and every setting (size, music, mute, volume, headpat, scene timing) is in the app. Tap her to pat her. It is also an unofficial fan-made port.
+
+**Download:** get the latest APK from the [Releases page](https://github.com/LazyBones09/nsowebcamwidget-linux/releases/latest), open it on your phone, and allow installing from your browser or file manager when Android asks. See [android/README.md](android/README.md) for how to use it and how to build it yourself. Like the Linux version, it downloads Ame's artwork and sounds from [the original project](https://github.com/incognitoman032/nsowebcamwidget) on first use instead of including them.
+
 ## Showcase
 
 [Watch the 34-second Ame widget demo](showcase/ame-widget-showcase.mp4) (1080p, 60 fps).

@@ -1,0 +1,9 @@
+<resources>
+    <style name="Theme.Ame" parent="android:Theme.Material.NoActionBar">
+        <item name="android:windowBackground">@color/ame_background</item>
+        <item name="android:colorAccent">@color/ame_pink</item>
+        <item name="android:colorControlActivated">@color/ame_pink</item>
+        <item name="android:statusBarColor">@color/ame_background</item>
+        <item name="android:navigationBarColor">@color/ame_background</item>
+    </style>
+</resources>
