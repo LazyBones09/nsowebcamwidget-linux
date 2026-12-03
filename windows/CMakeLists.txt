@@ -7,6 +7,9 @@ set(CMAKE_AUTOMOC ON)
 
 find_package(Qt6 6.5 REQUIRED COMPONENTS Quick QuickControls2 Multimedia)
 
+set(qml_main "${CMAKE_CURRENT_SOURCE_DIR}/../qml/Main.qml")
+set_source_files_properties("${qml_main}" PROPERTIES QT_RESOURCE_ALIAS "qml/Main.qml")
+
 qt_add_executable(ame-webcam-widget
     ../src/main.cpp
 )
@@ -14,7 +17,7 @@ qt_add_executable(ame-webcam-widget
 qt_add_qml_module(ame-webcam-widget
     URI AmeWidget
     VERSION 1.0
-    QML_FILES ../qml/Main.qml
+    QML_FILES "${qml_main}"
 )
 
 target_link_libraries(ame-webcam-widget PRIVATE
