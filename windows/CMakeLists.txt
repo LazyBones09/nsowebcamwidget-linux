@@ -7,7 +7,11 @@ set(CMAKE_AUTOMOC ON)
 
 find_package(Qt6 6.5 REQUIRED COMPONENTS Quick QuickControls2 Multimedia)
 
-set(qml_main "${CMAKE_CURRENT_SOURCE_DIR}/../qml/Main.qml")
+set(qml_source_dir "${CMAKE_CURRENT_BINARY_DIR}/qml")
+file(MAKE_DIRECTORY "${qml_source_dir}")
+configure_file("${CMAKE_CURRENT_SOURCE_DIR}/../qml/Main.qml"
+               "${qml_source_dir}/Main.qml" COPYONLY)
+set(qml_main "${qml_source_dir}/Main.qml")
 set_source_files_properties("${qml_main}" PROPERTIES QT_RESOURCE_ALIAS "qml/Main.qml")
 
 qt_add_executable(ame-webcam-widget
