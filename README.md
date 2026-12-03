@@ -1,5 +1,9 @@
 # Ame Webcam Widget for Linux
 
+## Windows 10 and 11
+
+The shared Qt app also has a Windows build. See [windows/README.md](windows/README.md) for requirements, build instructions, and media setup. You can download a ready-to-run x64 build from the [Actions tab](https://github.com/LazyBones09/nsowebcamwidget-linux/actions): open the latest successful **Windows build** run and download its artifact.
+
 A standalone Qt Quick version of the Needy Streamer Overload webcam widget. It runs as a normal Wayland window, so it works with Niri and other Linux desktop environments without KDE Plasma.
 
 This is an unofficial Linux port inspired by [nsowebcamwidget by incognitoman032](https://github.com/incognitoman032/nsowebcamwidget), originally made for KDE Plasma. It is not affiliated with the original creator or the Needy Streamer Overload rights holders.

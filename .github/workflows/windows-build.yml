@@ -1,0 +1,68 @@
+name: Windows build
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/windows-build.yml'
+      - 'windows/**'
+      - 'src/**'
+      - 'qml/**'
+      - 'CMakeLists.txt'
+  pull_request:
+    branches: [main]
+    paths:
+      - '.github/workflows/windows-build.yml'
+      - 'windows/**'
+      - 'src/**'
+      - 'qml/**'
+      - 'CMakeLists.txt'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+
+      - name: Install Qt
+        uses: jurplel/install-qt-action@v4
+        with:
+          version: '6.8.3'
+          host: windows
+          target: desktop
+          arch: win64_msvc2022_64
+          modules: qtmultimedia
+
+      - name: Build and deploy Qt runtime
+        shell: pwsh
+        run: |
+          $env:Qt6_DIR = Join-Path $env:QT_ROOT_DIR 'lib\cmake\Qt6'
+          ./windows/build.ps1
+
+      - name: Package portable app
+        shell: pwsh
+        run: |
+          $exe = Get-ChildItem windows/build -Filter 'ame-webcam-widget.exe' -Recurse | Select-Object -First 1
+          if (-not $exe) { throw 'The Windows executable was not found after the build.' }
+
+          $packageDir = Join-Path $env:RUNNER_TEMP 'ame-webcam-widget-windows'
+          New-Item -ItemType Directory -Force $packageDir | Out-Null
+          Copy-Item -Path (Join-Path $exe.DirectoryName '*') -Destination $packageDir -Recurse -Force
+          Copy-Item windows/setup-media.ps1 $packageDir
+          Copy-Item windows/README.md (Join-Path $packageDir 'README.txt')
+
+          $archive = Join-Path $env:RUNNER_TEMP 'ame-webcam-widget-windows-x64.zip'
+          Compress-Archive -Path (Join-Path $packageDir '*') -DestinationPath $archive -Force
+
+      - name: Upload Windows app
+        uses: actions/upload-artifact@v4
+        with:
+          name: ame-webcam-widget-windows-x64
+          path: ${{ runner.temp }}/ame-webcam-widget-windows-x64.zip
+          if-no-files-found: error
+          retention-days: 14
