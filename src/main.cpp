@@ -81,8 +81,15 @@ int main(int argc, char *argv[]) {
                      &app, [] { QCoreApplication::exit(EXIT_FAILURE); },
                      Qt::QueuedConnection);
     engine.load(mainUrl);
-    if (!engine.rootObjects().isEmpty())
-        windowControl.setWindow(qobject_cast<QQuickWindow *>(engine.rootObjects().constFirst()));
+    if (!engine.rootObjects().isEmpty()) {
+        auto *window = qobject_cast<QQuickWindow *>(engine.rootObjects().constFirst());
+        windowControl.setWindow(window);
+#ifdef Q_OS_WIN
+        // Keep the character widget visible over other windows on Windows.
+        if (window)
+            window->setFlag(Qt::WindowStaysOnTopHint, true);
+#endif
+    }
     return app.exec();
 }
 
